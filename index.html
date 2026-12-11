@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outlet Veterinario</title>
+<style>
+:root{--g:#1e654f;--ink:#17372e;--muted:#65776e;--bg:#f6f8f4;--line:#e1e9e2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui, sans-serif}
+header{background:#123d32;color:white;padding:16px max(5%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:20px;font-weight:850;letter-spacing:.5px}button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}.primary{background:var(--g);color:white}.light{background:white;color:var(--ink);border:1px solid var(--line)}
+header button{background:#dceee2;color:#164b39}
+main{max-width:1120px;margin:auto;padding:28px 20px 70px}.hero{padding:38px;border-radius:22px;background:linear-gradient(120deg,#e4f0e6,#f5f1e4);display:flex;justify-content:space-between;align-items:center;gap:20px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:10px 0;letter-spacing:-1.5px}.eyebrow,.cat{color:var(--g);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.hero p{max-width:600px;color:#53685e;font-size:17px}.paw{font-size:100px}
+.search{display:flex;gap:10px;margin:24px 0 12px}.search input{flex:1;padding:14px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px}.chip{background:white;border:1px solid var(--line);color:var(--muted)}.chip.active{background:var(--g);color:white}
+h2{margin:26px 0 5px}.sub{color:var(--muted);margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.pic{height:145px;background:linear-gradient(140deg,#e8f1e9,#f5f0e5);display:grid;place-items:center;font-size:62px}.body{padding:16px}.body h3{margin:6px 0;font-size:17px}.muted{color:var(--muted);font-size:12px}.price{font-size:23px;font-weight:850;margin:10px 0}.old{text-decoration:line-through;color:#91a097;font-size:13px;font-weight:400;margin-left:8px}.facts{background:#f5f7f3;padding:10px;border-radius:9px;font-size:12px;color:#53675c;line-height:1.7}.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1}.notice{margin:20px 0;background:#fff7e9;border:1px solid #f0dfbd;border-radius:12px;padding:14px;color:#76552e;font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:25px}.panel input,.panel select{padding:11px;border:1px solid var(--line);border-radius:9px;width:100%;margin:5px 0 12px}
+footer{text-align:center;background:#123d32;color:#eaf2ec;padding:28px}.cart{position:fixed;bottom:18px;right:18px;box-shadow:0 6px 24px #123d3244}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.paw{display:none}.hero{padding:26px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.search{flex-direction:column}main{padding:18px 13px 65px}}
+</style></head><body>
+<header><div class="logo">OUTLET VETERINARIO</div><button onclick="supplier()">Quiero ser proveedor</button></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Oportunidades para el mundo veterinario</div><h1>Buenas oportunidades.<br>Mejor aprovechamiento.</h1><p>Productos veterinarios con precios especiales por proximidad a su vencimiento. Consulta lote, stock y fecha exacta antes de comprar.</p><button class="primary" onclick="document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})">Explorar ofertas ↓</button></div><div class="paw">🐾</div></section>
+<section id="catalogo"><div class="search"><input id="q" placeholder="Buscar productos o categorías..." oninput="render()"><button class="light" onclick="document.getElementById('q').value='';render()">Limpiar</button></div>
+<div class="filters" id="filters"></div><h2>Ofertas destacadas</h2><p class="sub">Productos ficticios para mostrar el funcionamiento del catálogo.</p><div class="grid" id="items"></div>
+<div class="notice">Los medicamentos se mantendrán bloqueados para publicación y venta hasta validar las autorizaciones, condiciones de venta y requisitos regulatorios aplicables. Nunca se ofrecerán productos vencidos.</div></section>
+<section class="panel"><h2>¿Eres proveedor?</h2><p class="sub">Solicita una cuenta. Outlet Veterinario revisará tus antecedentes antes de habilitar publicaciones.</p><button class="primary" onclick="supplier()">Solicitar incorporación</button></section>
+<section class="panel"><h2>Cómo funciona</h2><div class="grid"><div><h3>1. Revisa</h3><p class="muted">Consulta lote, vencimiento y stock.</p></div><div><h3>2. Solicita</h3><p class="muted">Agrega productos al carrito y genera tu pedido.</p></div><div><h3>3. Recibe</h3><p class="muted">El proveedor coordina el despacho.</p></div></div></section>
+<section class="panel"><h2>Panel administrativo · Vista conceptual</h2><p class="muted">En la versión conectada podrás aprobar proveedores, revisar publicaciones, controlar pedidos y calcular comisiones.</p><div class="grid"><div><b>Proveedores</b><p class="muted">Solicitudes pendientes</p></div><div><b>Productos y lotes</b><p class="muted">Revisión de publicaciones</p></div><div><b>Pedidos y pagos</b><p class="muted">Seguimiento y liquidaciones</p></div></div></section>
+</main><button class="primary cart" onclick="checkout()">🛒 Carrito (<span id="count">0</span>)</button>
+<footer><b>OUTLET VETERINARIO</b><br>Catálogo demostrativo · Chile</footer>
+<script>
+const data=[
+{id:1,n:"Suplemento nutricional para perros",c:"Suplementos",e:"🧴",p:12990,o:18990,l:"DEMO-S001",v:"30/09/2027",s:12,prov:"Proveedor Demo Sur"},
+{id:2,n:"Probiótico veterinario",c:"Suplementos",e:"🧫",p:8990,o:13990,l:"DEMO-P014",v:"15/08/2027",s:8,prov:"Clínica Demo Centro"},
+{id:3,n:"Alimento húmedo para gatos",c:"Nutrición",e:"🥫",p:2490,o:3490,l:"DEMO-A021",v:"20/11/2027",s:36,prov:"Distribuidora Demo Sur"},
+{id:4,n:"Guantes de examen",c:"Insumos",e:"🧤",p:4990,o:6990,l:"DEMO-G008",v:"10/06/2028",s:25,prov:"Insumos Demo Chile"},
+{id:5,n:"Venda cohesiva veterinaria",c:"Insumos",e:"🩹",p:1590,o:2490,l:"DEMO-V033",v:"12/12/2027",s:60,prov:"Insumos Demo Chile"},
+{id:6,n:"Collar isabelino ajustable",c:"Accesorios",e:"🐕",p:3990,o:5990,l:"DEMO-C002",v:"No aplica",s:15,prov:"Clínica Demo Centro"}];
+let cat="Todos",cart={};const fmt=n=>n.toLocaleString("es-CL",{style:"currency",currency:"CLP",maximumFractionDigits:0});
+document.getElementById("filters").innerHTML=["Todos","Suplementos","Nutrición","Insumos","Accesorios"].map(c=>'<button class="chip '+(c==="Todos"?"active":"")+'" onclick="setCat(\''+c+'\',this)">'+c+'</button>').join("");
+function setCat(c,b){cat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}
+function render(){let q=document.getElementById("q").value.toLowerCase();let a=data.filter(x=>(cat==="Todos"||x.c===cat)&&(x.n+" "+x.c).toLowerCase().includes(q));document.getElementById("items").innerHTML=a.map(x=>'<article class="card"><div class="pic">'+x.e+'</div><div class="body"><div class="cat">'+x.c+'</div><h3>'+x.n+'</h3><div class="muted">'+x.prov+'</div><div class="price">'+fmt(x.p)+' <span class="old">'+fmt(x.o)+'</span></div><div class="facts">Lote: '+x.l+'<br>Vencimiento: '+x.v+'<br>Stock informado: '+x.s+'</div><div class="row"><button class="light" onclick="detail('+x.id+')">Detalle</button><button class="primary" onclick="add('+x.id+')">Agregar</button></div></div></article>').join("")||"<p>No hay resultados.</p>"}
+function add(id){cart[id]=(cart[id]||0)+1;count()}
+function count(){document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function detail(id){let x=data.find(z=>z.id===id);alert(x.n+"\nProveedor: "+x.prov+"\nLote: "+x.l+"\nVencimiento: "+x.v+"\nStock: "+x.s+"\n\nFicha ficticia de demostración.")}
+function checkout(){let lines=Object.entries(cart).map(([id,n])=>{let x=data.find(z=>z.id==id);return x.n+" x "+n+": "+fmt(x.p*n)});let total=Object.entries(cart).reduce((s,[id,n])=>s+data.find(x=>x.id==id).p*n,0);alert(lines.length?lines.join("\n")+"\n\nTotal referencial: "+fmt(total)+"\n\nEl pago online se habilitará al integrar backend y pasarela.":"Tu carrito está vacío.")}
+function supplier(){alert("Formulario de solicitud de proveedor: en la versión conectada solicitará razón social, RUT, contacto, región y antecedentes de autorización. La cuenta quedará pendiente de aprobación.")}
+render();count();
+</script></body></html>
