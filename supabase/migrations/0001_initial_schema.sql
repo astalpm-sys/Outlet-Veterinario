@@ -213,7 +213,7 @@ for all to authenticated using (
 ) with check (
   public.is_admin() or exists (
     select 1 from public.products p join public.suppliers s on s.id = p.supplier_id
-    where p.id = product_id and s.user_id = (select auth.uid()) and p.status in ('draft', 'pending_review')
+    where p.id = product_id and s.user_id = (select auth.uid())
   )
 );
 
